@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مراجعة الإسعافات الأولية</title>
+<meta name="claude:search" content="A first aid revision quiz with 70 multiple choice and true or false questions, definitions and mnemonics. Arabic interface with English questions, instant answer checking, a score counter and an answer reveal button.">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef3f6;--card:#fff;--ink:#17232d;--line:#c5d3dc;--red:#b3261e;--ok:#c9efd5;--no:#fbd3d0;--note:#fff1c2;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#101a21;--card:#18252e;--ink:#e7eef2;--line:#324653;--red:#ff8a80;--ok:#1d5335;--no:#6b2724;--note:#4e421a;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#101a21;--card:#18252e;--ink:#e7eef2;--line:#324653;--red:#ff8a80;--ok:#1d5335;--no:#6b2724;--note:#4e421a;color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Cairo,system-ui,sans-serif}
+main{max-width:42rem;margin:auto;padding:1rem}
+h1{font-size:1.6rem;border-bottom:4px double var(--red);margin:0 0 1rem}
+h2{font-size:1.2rem;margin-top:2rem}
+#bar{position:sticky;top:env(safe-area-inset-top,0);background:var(--bg);padding:.5rem 0;display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;z-index:2}
+button{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:.4rem .7rem;cursor:pointer}
+#score{margin-inline-start:auto;font-weight:700}
+.q{background:var(--card);border-top:1px solid var(--line);padding:.8rem;margin-bottom:.6rem;direction:ltr}
+.q p{margin:0 0 .5rem;font-weight:700;color:var(--red)}
+.q button{display:block;width:100%;text-align:left;margin:.3rem 0}
+.q button.ok{background:var(--ok)}.q button.no{background:var(--no)}
+.n{background:var(--note);padding:.6rem .8rem;border-radius:8px;direction:rtl;margin-top:.6rem}
+[hidden]{display:none!important}
+#home{min-height:90vh;max-width:32rem;margin:auto;padding:1.5rem;display:flex;flex-direction:column;justify-content:center;text-align:center}
+.cross{width:88px;height:88px;margin:0 auto 1.5rem;border-radius:22px;background:#c62828;color:#fff;display:grid;place-items:center;font-size:4rem;line-height:1}
+#home h1{font-size:2.2rem;border:0;margin:0;line-height:1.4}
+.facts{display:flex;justify-content:space-around;border-block:1px solid var(--line);padding:1rem 0;margin:1.5rem 0}.facts b{display:block;font-size:1.6rem;color:var(--red)}
+#start{background:#c62828;border-color:#c62828;color:#fff;font-weight:700;font-size:1.2rem;padding:.8rem;border-radius:12px}
+.q{border:1px solid var(--line);border-radius:14px;padding:1rem;margin-bottom:1rem}
+.q p{color:var(--ink);font-size:1.05rem}.q p::first-letter{color:var(--red)}
+.q button{border-radius:10px;padding:.6rem .8rem}.q button:hover{border-color:var(--red)}
+button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+#bar{border-bottom:1px solid var(--line)}
+#track{flex-basis:100%;height:6px;background:var(--line);border-radius:3px;overflow:hidden}#fill{height:100%;width:0;background:#c62828;transition:width .3s}
+h1{border-bottom-width:3px;border-bottom-style:solid}
+dt{font-weight:700;color:var(--red)}dd{margin:0 0 .7rem}.en{direction:ltr}
+button{font-weight:700;border-radius:12px;padding:.6rem 1.1rem;box-shadow:0 2px 0 var(--line);transition:transform .12s,box-shadow .12s,border-color .12s}
+button:hover:not(:disabled){border-color:#1565c0;transform:translateY(-1px);box-shadow:0 4px 10px #0002}
+button:active:not(:disabled){transform:translateY(1px);box-shadow:none}
+button:disabled{opacity:.4;cursor:default;box-shadow:none}
+.q button{font-weight:400;border-radius:12px;border-width:1.5px;padding:.75rem 1rem;margin:.55rem 0}
+.q button:hover{border-color:#1565c0}
+#next,#custom{background:#1565c0;border-color:#1565c0;color:#fff;box-shadow:0 3px 0 #0d47a1}
+#next,#prev{min-width:7.5rem}
+#start{border-radius:14px;box-shadow:0 4px 0 #8e1b1b}
+#show,#reset{border-radius:99px;padding:.35rem 1rem;font-size:.9rem}
+[data-min]{flex:1}
+@media(prefers-reduced-motion:reduce){button{transition:none}}
+details{margin:.6rem 0}#explain summary{cursor:pointer;font-weight:700;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.7rem 1rem}
+</style>
+</head>
+<body>
+<section id="home">
+<div class="cross" aria-hidden="true">+</div>
+<h1>مراجعة الإسعافات الأولية</h1>
+<p dir="ltr" style="font-weight:700;font-size:1.3rem;margin:.5rem 0">by 7RB</p>
+<a href="https://t.me/HRBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB" target="_blank" rel="noopener" aria-label="Contact me on Telegram" style="align-self:center;display:inline-flex;gap:.5rem;align-items:center;padding:.5rem 1.2rem;border:1px solid #1565c0;border-radius:99px;background:#1565c0;color:#fff;font-weight:700;text-decoration:none"><span aria-hidden="true" style="font-size:1.5rem">✈️</span>Contact me</a>
+<a href="https://wa.me/201091139568" target="_blank" rel="noopener" style="display:block;margin-top:.8rem;padding:.9rem;border-radius:14px;background:#1b7f3b;color:#fff;font-weight:700;font-size:1.15rem;text-decoration:none;box-shadow:0 4px 0 #125c2a">💬 Contact me on WhatsApp<span dir="ltr" style="display:block">+201091139568</span></a>
+<div class="facts"><span><b>70</b>سؤال</span><span><b>6</b>تعريفات</span><span><b>7</b>اختصارات</span></div>
+<button id="learn" style="padding:1.6rem 1rem;font-size:1.6rem;border:3px solid #1565c0;border-radius:18px;background:#1565c0;color:#fff;box-shadow:0 5px 0 #0d47a1"><span aria-hidden="true" style="display:block;font-size:3rem;line-height:1.2">📖</span>ذاكر الأول</button>
+<input id="uname" maxlength="40" autocomplete="name" aria-label="اسمك على الشهادة" placeholder="اكتب اسمك عشان الشهادة (اختياري)" style="font:inherit;margin:1rem 0 .8rem;padding:.7rem;text-align:center;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)">
+<button id="start">ابدأ الاختبار</button>
+<div id="modes" hidden style="display:flex;flex-direction:column;gap:.6rem">
+<b>اختار نوع الامتحان</b>
+<button data-min="0">♾️ مفتوح بدون وقت</button>
+<span>⏱️ أو بوقت محدد:</span>
+<div style="display:flex;gap:.5rem;justify-content:center"><button data-min="30">30 دقيقة</button><button data-min="45">45 دقيقة</button><button data-min="60">60 دقيقة</button></div>
+<div style="display:flex;gap:.5rem;justify-content:center"><input id="mins" type="number" min="1" max="300" inputmode="numeric" aria-label="عدد الدقايق" placeholder="وقت تاني بالدقايق" style="font:inherit;width:11rem;padding:.4rem;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink)"><button id="custom">ابدأ</button></div>
+</div>
+</section>
+<section id="explain" hidden style="max-width:42rem;margin:auto;padding:1rem">
+<button class="back">رجوع للرئيسية</button>
+<h1>ذاكر قبل الامتحان</h1>
+<p>دوس على أي موضوع يفتح. في مصر الإسعاف <b>123</b> (الأسئلة بتقول 911 وده رقم أمريكا).</p>
+<details><summary>الأساسيات</summary><ul>
+<li><b>الإسعافات الأولية:</b> أول مساعدة للمصاب أو اللي تعب فجأة. لو إنت لوحدك لازم تساعد على قد ما تقدر.</li>
+<li><b>المسعف:</b> حد واخد تدريب، ويكون هادي ولطيف وملاحظ ولبق.</li>
+<li><b>3P:</b> تحافظ على الحياة، تمنع الحالة تسوء، تساعد على الشفا.</li>
+<li><b>3C:</b> افحص، اتصل، اعتني. <b>3B:</b> النفس، النزيف، العضم.</li>
+<li><b>أول خطوة:</b> اتأكد إن المكان أمان، وبعدين نادي على المصاب وخبط على كتفه، اتصل، وشوف نفسه.</li>
+<li><b>الحماية:</b> جوانتي وكمامة وحماية للعين. والشنطة فيها كمان حاجز للتنفس ومطهر.</li></ul></details>
+<details><summary>الوعي ومجرى الهوا</summary><ul>
+<li><b>AVPU:</b> صاحي، بيرد على الصوت، بيرد على الألم، مبيردش.</li>
+<li><b>فتح مجرى الهوا:</b> ميّل الراس لورا وارفع الدقن. لو شاكك في إصابة رقبة ارفع الفك من غير ما تحرك الراس.</li>
+<li><b>وضع الإفاقة:</b> على جنبه لو فاقد الوعي وبيتنفس طبيعي، عشان مجرى الهوا يفضل مفتوح.</li>
+<li><b>الإغماء:</b> نيّمه على ضهره وارفع رجليه، من غير مية على وشه.</li></ul></details>
+<details><summary>الإنعاش CPR</summary><ul>
+<li>لو مبيردش ومبيتنفسش طبيعي: اتصل، هات جهاز الصدمات AED، وابدأ. الترتيب <b>CAB</b>: ضغطات، مجرى هوا، تنفس.</li>
+<li>في نص الصدر (النص التحتاني من عضمة القص)، بسرعة 100 لـ 120 في الدقيقة، وسيب الصدر يرجع.</li>
+<li>العمق: البالغ 5 لـ 6 سم، الطفل حوالي 5 سم، الرضيع حوالي 4 سم.</li>
+<li>البالغ بإيدين، الطفل بإيد أو اتنين. الرضيع: ورقة الامتحان بتقول صباعين، والأحدث كعب إيد واحدة أو الإبهامين.</li>
+<li>مسعف واحد 30:2. مسعفين مع طفل أو رضيع 15:2، والبالغ 30:2 دايمًا.</li>
+<li>الأطفال محتاجين أنفاس مع الضغطات. البالغ لو مش قادر تديله نفس، اعمل ضغطات بس.</li></ul></details>
+<details><summary>الاختناق</summary><ul>
+<li>أكل أو حاجة صغيرة سدت مجرى الهوا. العلامة: مش قادر يكح ولا يتكلم ولا يتنفس.</li>
+<li>لو بيكح: شجعه يكمل كحة.</li>
+<li>لو مش قادر (بالغ أو طفل فوق سنة): 5 خبطات على الضهر وبعدين 5 ضغطات على البطن (هيمليك) وكرر.</li>
+<li>رضيع أقل من سنة: 5 خبطات ضهر و5 ضغطات صدر، وممنوع ضغط البطن.</li>
+<li>لو فقد الوعي: نيّمه على الأرض، اتصل، وابدأ CPR.</li></ul></details>
+<details><summary>النزيف والجروح والضمادات</summary><ul>
+<li>اضغط جامد على الجرح بقماشة نضيفة، ولو اتملت حط فوقها ومتشيلهاش. لو نزيف خطير في دراع أو رجل ومش بيقف استخدم تورنيكيه.</li>
+<li><b>الشريان:</b> بيندفع وأخطر. <b>الوريد:</b> بينزل باستمرار. <b>الشعيرات:</b> بيرشح.</li>
+<li><b>نزيف الأنف:</b> ميّل لقدام واضغط على الجزء الطري 10 لـ 15 دقيقة.</li>
+<li>الجرح البسيط يتغسل بمية جارية (الورقة بتقول كحول أو مطهر).</li>
+<li><b>اللزقة</b> للجروح الصغيرة، <b>الشاش المعقم</b> يغطي ويمتص، <b>الرباط المثلث</b> علاقة للدراع.</li></ul></details>
+<details><summary>الصدمة والحساسية</summary><ul>
+<li><b>الصدمة:</b> الدم مش واصل كفاية للأعضاء. علامتها شحوب ولخبطة. نيّمه ودفيه، من غير أكل أو شرب، واتصل.</li>
+<li>أنواعها: <b>تحسسية</b> من الحساسية، <b>إنتانية</b> من عدوى، <b>قلبية</b> من مرض القلب.</li>
+<li>الحساسية الشديدة (زي القرص): حقنة أدرينالين فورًا لو معاه، واتصل بالإسعاف.</li></ul></details>
+<details><summary>الحروق</summary><ul>
+<li>الدرجة الأولى احمرار، التانية فقاقيع، التالتة كل طبقات الجلد.</li>
+<li>برّد بمية جارية 20 دقيقة. ممنوع تلج أو زبدة أو مرهم في الأول، ومتفرقعش الفقاقيع. بعدها غطيه بغيار معقم من غير ضغط.</li>
+<li>لو الهدوم ولعت: <b>قف، ارمي نفسك، اتدحرج</b>.</li></ul></details>
+<details><summary>العضم والعضلات ونقل المصاب</summary><ul>
+<li><b>الكسر:</b> شرخ أو انقطاع في العضم (حالة عاجلة). ثبته بجبيرة ومتحركوش. <b>المفتت (comminuted):</b> العضمة بقت كذا حتة.</li>
+<li><b>Strain:</b> شد أو قطع في العضلات والأنسجة. <b>Sprain:</b> التواء في أربطة المفصل.</li>
+<li><b>RICED:</b> راحة، تلج (ملفوف في قماشة)، ضغط، رفع، تشخيص.</li>
+<li><b>HARM (ممنوعات):</b> حرارة، كحول، جري، مساج.</li>
+<li><b>النقل:</b> سحب بالبطانية، وسحب من الكاحل للشخص الضخم. كرسي الأربع إيدين مينفعش لفاقد الوعي.</li></ul></details>
+<details><summary>الأمراض المفاجئة</summary><ul>
+<li><b>الأزمة القلبية:</b> ألم صدر، نهجان، غثيان، دوخة. اتصل وريّحه. CPR بس لو فقد الوعي ومبيتنفسش طبيعي.</li>
+<li><b>الجلطة FAST:</b> وش مايل، دراع ضعيف، كلام تقيل، وقت تتصل فورًا.</li>
+<li><b>السكر الواطي:</b> عصبية وضعف ولخبطة. لو صاحي وبيبلع اديله سكر أو عصير.</li>
+<li><b>التشنج:</b> ابعد الحاجات عنه، متكتفوش ومتحطش حاجة في بقه. اتصل لو زاد عن 5 دقايق.</li></ul></details>
+<details><summary>التسمم</summary><ul>
+<li>اتصل بمركز السموم أو الإسعاف. <b>متخليهوش يتقيأ</b> ومتديلوش حاجة يشربها إلا لو قالولك (عكس إجابة سؤال 5).</li>
+<li><b>جرعة أفيونات زيادة:</b> نفس بطيء أو مفيش. اتصل، ادي نالوكسون لو موجود، واعمل CPR لو محتاج.</li>
+<li><b>اللبلاب السام:</b> اغسل فورًا بمية وصابون.</li></ul></details>
+<details><summary>فرز المصابين Triage</summary><ul>
+<li><b>أحمر:</b> فوري. <b>أصفر:</b> عاجل. <b>أخضر:</b> بسيط ويستنى، زي الالتواء. <b>أسود:</b> متوفي.</li></ul></details>
+<button class="back" style="margin-top:1rem">رجوع للرئيسية</button>
+</section>
+<main hidden>
+<h1>مراجعة الإسعافات الأولية</h1>
+<p>اختار الإجابة وهتتصحح فورًا حسب مفتاح الورقة. المربع الأصفر معناه إن إجابة الورقة محتاجة انتباه.</p>
+<div id="bar"><button id="show">اظهر الإجابات</button><button id="reset">ابدأ من جديد</button><span id="score"></span><b id="timer" style="color:var(--red)"></b><div id="track"><div id="fill"></div></div></div>
+<div id="result" hidden role="status" style="text-align:center;background:var(--card);border:2px solid #1565c0;border-radius:14px;padding:1rem;margin:1rem 0"></div>
+<div id="quiz"></div>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:.5rem"><button id="prev">السؤال السابق</button><b id="pos" dir="ltr"></b><button id="next">السؤال التالي</button></div>
+<button id="submit" style="display:block;width:100%;margin-top:1rem;background:#2e7d32;border-color:#2e7d32;color:#fff;box-shadow:0 3px 0 #1b5e20">سلّم الامتحان</button>
+<details><summary style="cursor:pointer;margin-top:2rem;font-weight:700">مراجعة التعريفات والاختصارات</summary>
+<h2>التعريفات</h2>
+<dl class="en">
+<dt>First aid</dt><dd>The initial assistance or treatment given to a person who is injured or suddenly becomes ill.</dd>
+<dt>First aider</dt><dd>Someone who has undergone a training course in administering first aid.</dd>
+<dt>Choking</dt><dd>Caused by food or small objects getting caught in the throat and blocking the airway.</dd>
+<dt>Fracture</dt><dd>A break or crack in the continuity of the bone.</dd>
+<dt>Strains</dt><dd>Stretches or tears of soft tissues between bones.</dd>
+<dt>Shock</dt><dd>A medical emergency in which the organs and tissues of the body are not receiving an adequate flow of blood.</dd>
+</dl>
+<h2>الاختصارات</h2>
+<dl class="en">
+<dt>3P</dt><dd>Preserve the life of the victim, Prevent worsening of the situation, Promote recovery from the injury or illness</dd>
+<dt>3C</dt><dd>Check, Call, Care</dd>
+<dt>3B</dt><dd>Breathing, Bleeding, Bone</dd>
+<dt>AVPU</dt><dd>Alert, Voice, Pain, Unresponsive</dd>
+<dt>HARM</dt><dd>Heat, Alcohol, Running, Massage</dd>
+<dt>RICED</dt><dd>Rest, Ice, Compression, Elevation, Diagnosis</dd>
+<dt>FAST</dt><dd>Face, Arm, Speech, Time</dd>
+</dl></details>
+</main>
+<script>
+// "question|options...", correct option number (from 1)
+const A="All of the above",T="All of them",TF="True|False",R="30:1|30:2|15:1|15:2",W="Adult|Child|Baby of one year|All of them",S="Heart disease|Infection|Allergy|Blood loss";
+const D=[
+["First aid is the immediate care given to the injured or suddenly ill person.|"+TF,1],
+["If you are the only person at the scene of the accident, you are not required to assist.|"+TF,2],
+["The Heimlich maneuver should be used when the victim ___|has fallen|has fainted|is choking|is having a heart attack",3],
+["First aid equipment should include ___|disposable gloves|breathing barrier for CPR|antiseptic|"+A,4],
+["If the victim has been poisoned by a drug, you should ___|call the Poison Control Center|give them ½ glass of water or milk|induce vomiting|"+A,4],
+["Which are considered personal protective equipment?|Gloves|Mask|Eye shield|"+A,4],
+["A person has lost a lot of blood, has pale skin and is becoming confused. What is most likely the cause?|Seizure|Stroke|Low blood sugar|Shock",4],
+["CPR steps are:|Airway, Breathing, Check pulse|Compressions, Airway, Breathing|Airway, Breathing, Compressions|Airway, Check pulse, Breathing",2],
+["Compression to ventilation ratio for one-rescuer CPR for any age:|"+R,2],
+["Where on an adult should chest compressions be delivered?|Upper half of the breastbone|Lower half of the breastbone|Center of the chest|Over the abdomen",3],
+["Correct first step when you arrive at a scene where a person has collapsed?|Tap and shout|Phone 9-1-1 and get an AED|Make sure the scene is safe|Check for breathing",3],
+["Hands-Only CPR: how many compressions each minute?|About 50|100 to 120|130 to 150|150 to 200",2],
+["Bleeding cut on the leg: where should you apply pressure?|On the wound, under the dressings|Directly on the wound, over the dressings|On the nearest pressure point|On the opposite side of the leg",2],
+["FAST (face drooping, arm weakness, speech difficulty, time to phone 9-1-1) helps remember stroke warning signs.|"+TF,1],
+["Signs that a person is having a heart attack?|Shortness of breath|Chest discomfort|Nausea or light-headedness|"+A,4],
+["Low blood sugar symptoms might be:|Irritability|Weakness|Confusion|"+A,4],
+["Most important first aid action when a person is having a seizure?|Check if the person needs CPR|Get help|Hold the person down|Protect the person from injury",4],
+["Signs of an opioid overdose?|Shallow or slow breathing|No breathing or only gasping|Signs of the drug nearby|"+A,4],
+["First step to help a choking adult who stops responding?|Shout for help|Lay the person on the ground|Phone 9-1-1 and get an AED|Give 30 compressions",2],
+["Most important thing to remember when performing CPR on a child?|Children need breaths with compressions|Child CPR is similar to adult CPR|A child is 1 year or older but not a teenager|Children usually have healthy hearts",1],
+["Signs that a child is choking?|Can speak and play|Can’t speak but can cough|Can cough and laugh|Can’t cough, speak, or breathe",4],
+["CPR with breaths on an adult: how many breaths after every 30 compressions?|2|4|6|8",1],
+["What is first aid?|Completing a primary survey|The first help given to the victim of an accident|Assessing vital signs|Treating for shock",2],
+["The best treatment for all heart attack victims is immediate CPR.|"+TF,2],
+["Severe allergy to insect bites and stings is called:|Septic shock|Cardiac arrest|Toxic shock syndrome|Anaphylactic shock",4],
+["The accepted treatment for a nose bleed is:|Direct pressure, elevation and pressure points|Tilt head back and squeeze nostrils|Lean forward, gentle pressure on the nostril, cold towels|Lay on back, treat for shock, apply heat",3],
+["To treat a first degree burn you should:|Apply burn cream or ointment|Clean with hot soapy water|Apply a constricting band between burn and heart|Cool running water until little or no pain",4],
+["After contact with poison ivy the victim should:|Wait 20 minutes, then wash with hot water and soap|Rinse immediately with soap and water|Keep wearing the same clothes|Scratch and rub the area",2],
+["Which technique is NOT suitable for moving an unconscious victim?|Improvised stretcher|Four-handed seat carry|Two person carry|Blanket drag",2],
+["How can you tell if someone is having a heart attack?|Chest pain, shortness of breath, nausea|Dizziness, fast heartbeat, sweating|Pale skin, weakness, confusion|Severe headache, slurred speech, one-sided numbness",1],
+["What should you do if someone is having a seizure?|Put a spoon in their mouth|Hold them down|Clear the area around them|Pour water on their face",3],
+["How can you stop severe bleeding?|Use a tourniquet|Press on the wound with a clean cloth or your hand|Lift the injured limb|Put ice on the area",2],
+["Why put someone in the recovery position?|Keep their airway open|Stop bleeding|Protect their spine|Control severe bleeding",1],
+["First thing to do for a burn?|Cool it with water or a cold compress|Pop blisters|Put ointment or butter|Cover with a sterile dressing",1],
+["What should you do if someone is unconscious?|Shake them to wake them up|Call for help and check breathing|Give them food|Leave them alone",2],
+["How should you treat a fracture?|Move the person to see if it hurts|Keep the area still and apply a splint|Put ice directly on the skin|Make them walk to hospital",2],
+["Someone is bleeding from the nose. What should you do?|Tilt head back|Tilt head forward and pinch the nose|Make them lie down|Put ice on their forehead",2],
+["How can you help someone in shock?|Give water|Keep them warm and lying down|Make them walk|Give food",2],
+["Someone is choking but still able to cough?|Back blows immediately|Encourage them to keep coughing|Give water|Do nothing and wait",2],
+["What should you do if someone faints?|Throw water on their face|Lay them down and elevate their legs|Give them food|Sit them up",2],
+["First thing to do if you find someone unconscious?|Check if they are breathing|Move them to a comfortable position|Give them food|Shout at them",1],
+["How should you treat a minor burn?|Apply ice directly|Cool with running water for several minutes|Pop blisters|Cover with a tight bandage",2],
+["How do you perform the Heimlich maneuver?|Pat their back gently|Give a drink of water|Stand behind them and push hard on their abdomen|Lay them down",3],
+["What should you use to clean a wound before bandaging?|Soap and water|Alcohol wipes or antiseptic solution|Saltwater|Cooking oil",2],
+["Purpose of an adhesive bandage?|Cover and protect minor cuts and abrasions|Fix broken bones|Clean wounds|Prevent sunburn",1],
+["When would you use a triangular bandage?|Sling for an injured arm|Clean a wound|Pressure on a nosebleed|Prevent dehydration",1],
+["Use of sterile gauze pads?|Write notes|Clean glass|Cover wounds and absorb blood|Serve food",3],
+["The red color in triage means:|Urgent case|Immediate case|Dead|Urgent",2],
+["The minor case means:|Emergency|Dead|We can delay it|Urgent",3],
+["A fracture is considered a:|Immediate case|Urgent case|None|All of them",2],
+["The good first aider must be:|Gentle|Observant|Tactful|"+T,4],
+["To open the airway use:|Recovery position|Head tilt, chin lift|Sitting position|Lying position",2],
+["Compression to ventilation ratio for one rescuer CPR for any age:|"+R,2],
+["A person is bleeding a lot. What do you do?|Wash it|Press on it hard|Observe it",2],
+["___ is green color in triage system|Tension pneumothorax|Sprain|Fracture",2],
+["Used to move a person who is too large:|Blanket drag|Ankle drag|Walk assist",2],
+["___ fracture fragments bone into several pieces|Greenstick|Comminuted|Spiral",2],
+["Use one hand technique for:|"+W,2],
+["Use two hand technique for:|"+W,1],
+["Use two finger technique for:|Adult|Child|Infant (one day to one year)|All of them",3],
+["Compression to ventilation ratio for two rescuers CPR for any age:|"+R,4],
+["Heimlich maneuver is used for:|Clear the airway|CPR|Shock|Fracture",1],
+["Type of bandage:|Adhesive|Spiral|Circular|Figure of eight",1],
+["Life threatening blood loss occurs in:|Artery|Vein|Capillary|"+T,1],
+["Blood tends to ooze from:|Artery|Vein|Capillary|"+T,3],
+["Anaphylactic shock is caused by:|"+S,3],
+["Septic shock is caused by:|"+S,2],
+["Cardiogenic shock is caused by:|"+S,1],
+["All layers of the skin are burned. This is called:|First degree|Second degree|Third degree|None",3],
+["STOP, DROP, ROLL is used in:|Shock|Burn|Fracture|Head injury",2]];
+const N={
+5:"⚠️ خطر: ممنوع تخلي المصاب يتقيأ أو تديله مية أو لبن إلا لو مركز السموم قال كده. الصح في الواقع: اتصل بمركز السموم أو الإسعاف.",
+43:"الإرشادات الحديثة للبالغ الواعي اللي مش قادر يكح أو يتكلم: 5 ضربات على الظهر بالتبادل مع 5 ضغطات على البطن.",
+44:"في الواقع: نظف الجرح بمية جارية نضيفة، والصابون حواليه. الكحول جوه الجرح بيأذي الأنسجة.",
+60:"إرشادات AHA 2025 لغت طريقة الصباعين للرضيع: استخدم كعب إيد واحدة أو الإبهامين مع إحاطة الصدر.",
+61:"⚠️ 15:2 مع منقذين للأطفال والرضع فقط. البالغ 30:2 مهما كان عدد المنقذين."};
+const $=i=>document.getElementById(i);
+let done=0,right=0;
+function score(){$("score").textContent=`${right} صح من ${done} (الكل ${D.length})`;$("fill").style.width=done/D.length*100+"%"}
+function answer(box,pick){
+if(box.dataset.done)return;
+box.dataset.done=1;
+const c=D[box.dataset.i][1]-1,b=box.querySelectorAll("button");
+b[c].className="ok";b[c].append(" ✓");
+if(pick!=null){done++;if(pick===c)right++;else{b[pick].className="no";b[pick].append(" ✗")}score()}
+const n=N[+box.dataset.i+1];
+if(n){const d=document.createElement("div");d.className="n";d.textContent=n;box.append(d)}
+}
+function draw(){
+done=right=0;$("quiz").textContent="";
+D.forEach(([s],i)=>{
+const [q,...o]=s.split("|"),box=document.createElement("div"),p=document.createElement("p");
+box.className="q";box.dataset.i=i;p.textContent=`${i+1}. ${q}`;box.append(p);
+o.forEach((t,j)=>{const b=document.createElement("button");b.textContent=t;b.onclick=()=>answer(box,j);box.append(b)});
+$("quiz").append(box)});
+score();go(0)}
+function go(i){
+cur=Math.max(0,Math.min(D.length-1,i));
+document.querySelectorAll(".q").forEach((x,j)=>x.hidden=j!==cur);
+$("pos").textContent=`${cur+1} / ${D.length}`;
+$("prev").disabled=cur===0;$("next").disabled=cur===D.length-1;
+}
+var cur=0;
+$("prev").onclick=()=>go(cur-1);
+$("next").onclick=()=>go(cur+1);
+$("show").onclick=()=>document.querySelectorAll(".q").forEach(x=>answer(x));
+$("reset").onclick=()=>{stop();document.querySelector("main").hidden=true;$("home").hidden=false;$("start").hidden=true;$("modes").hidden=false;scrollTo(0,0)};
+draw();
+let tick;
+function stop(){clearInterval(tick)}
+function begin(min){
+stop();draw();$("timer").textContent="";
+$("result").hidden=true;$("submit").hidden=false;$("submit").textContent="سلّم الامتحان";
+$("show").hidden=min>0;
+$("home").hidden=true;document.querySelector("main").hidden=false;scrollTo(0,0);
+if(!min)return;
+const end=Date.now()+min*60000;
+const run=()=>{
+const s=Math.max(0,Math.ceil((end-Date.now())/1000));
+$("timer").textContent=`⏱️ ${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`;
+if(done===D.length){stop();return}
+if(!s){finish("الوقت خلص!")}
+};
+run();tick=setInterval(run,500);
+}
+function finish(title){
+stop();$("timer").textContent="";
+document.querySelectorAll(".q").forEach(x=>answer(x));
+const r=$("result");
+r.innerHTML=`<b>${title}</b><div style="font-size:2.6rem;font-weight:700">${Math.round(right/D.length*100)}%</div><div>نتيجتك ${right} من ${D.length}</div><div>غلط: ${done-right} ، من غير إجابة: ${D.length-done}</div>`;
+r.hidden=false;$("submit").hidden=true;cert(r,Math.round(right/D.length*100));r.scrollIntoView();
+}
+function cert(r,pct){
+const [grade,color,msg]=pct>=90?["امتياز 🏆","#b8860b","أداء ممتاز"]:pct>=80?["جيد جدًا 🥈","#607d8b","أداء قوي جدًا"]:pct>=65?["جيد 🥉","#a0522d","مستوى كويس"]:pct>=50?["مقبول","#1565c0","نجحت، وراجع الأخطاء"]:["محتاج مراجعة","#b3261e","شهادة محاولة، ذاكر وجرب تاني"];
+const name=document.createElement("input"),img=document.createElement("img"),btn=document.createElement("button");
+name.placeholder="اكتب اسمك على الشهادة";name.maxLength=40;name.value=$("uname").value;
+name.style.cssText="font:inherit;width:90%;margin:.8rem 0;padding:.5rem;text-align:center;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)";
+img.alt="الشهادة";img.style.cssText="width:100%;border-radius:8px";
+btn.textContent="⬇️ حمّل الشهادة";btn.hidden=true;btn.style.marginTop=".6rem";
+const c=document.createElement("canvas");c.width=1200;c.height=850;
+const g=c.getContext("2d");
+const text=(t,y,size,col="#17232d")=>{g.fillStyle=col;g.font=`700 ${size}px Cairo,sans-serif`;g.fillText(t,600,y,1040)};
+const paint=()=>{
+g.fillStyle="#fff";g.fillRect(0,0,1200,850);
+g.strokeStyle=color;g.lineWidth=24;g.strokeRect(24,24,1152,802);g.lineWidth=3;g.strokeRect(54,54,1092,742);
+g.textAlign="center";g.direction="rtl";
+text("شهادة اختبار الإسعافات الأولية",150,54);
+text("تُمنح هذه الشهادة إلى",235,30);
+text(name.value.trim()||"............",325,60,color);
+text(`التقدير: ${grade}`,440,52,color);
+text(`${pct}%  (${right} / ${D.length})`,535,46);
+text(msg,620,34);
+text(new Date().toLocaleDateString("ar-EG"),695,26);
+text("by 7RB",745,30,color);
+text("اختبار مراجعة وليس شهادة إسعافات معتمدة",782,20,"#666");
+img.src=c.toDataURL("image/png");
+};
+name.oninput=paint;paint();document.fonts.ready.then(paint);
+const hint=document.createElement("small");hint.textContent="لو زر التحميل مش ظاهر، اضغط مطولًا على الشهادة واحفظها.";hint.style.display="block";
+r.append(name,img,btn,hint);
+window.claude?.use("downloads").then(d=>{
+if(!d)return;
+btn.hidden=false;
+btn.onclick=()=>c.toBlob(b=>d.save({filename:"first-aid-certificate.png",data:b}).catch(()=>{hint.textContent="التحميل ماتمش. جرب تاني أو اضغط مطولًا على الشهادة."}));
+});
+}
+$("submit").onclick=()=>{
+const left=D.length-done,b=$("submit"),ask=`لسه ${left} سؤال، دوس تاني للتسليم`;
+if(left&&b.textContent!==ask){b.textContent=ask;return}
+finish("تم تسليم الامتحان");
+};
+const page=on=>{$("home").hidden=on;$("explain").hidden=!on;scrollTo(0,0)};
+$("learn").onclick=()=>page(true);
+document.querySelectorAll(".back").forEach(b=>b.onclick=()=>page(false));
+$("start").onclick=()=>{$("start").hidden=true;$("modes").hidden=false};
+document.querySelectorAll("[data-min]").forEach(b=>b.onclick=()=>begin(+b.dataset.min));
+$("custom").onclick=()=>{const m=+$("mins").value;if(m>0)begin(m);else $("mins").focus()};
+</script>
+</body>
+</html>
